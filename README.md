@@ -1,8 +1,10 @@
-# Evolution AI Proofread Plugin
+# AI-Proof Read Plugin
 
-This plugin adds a "AI Proofread" button to the message composition
-toolbar of the Evolution email client. The button allows you to
-proofread the email text using OpenAI's GPT API before sending it.
+This plugin adds a `Spellcheck` (AI-Proof Read) button to the main
+message composition toolbar of the Evolution email client. The
+button lets you proofread or spellcheck the email text using OpenAI's
+GPT API before sending it. There is also an `AI` field in the menubar
+for quick access to AI features.
 
 ![Screenshot](screenshot.png)
 
@@ -13,6 +15,8 @@ You need to set your OpenAI API key in the authinfo file. The format of the file
 ```
 machine api.openai.com login apikey password <key>
 ```
+
+You can find the authinfo file in your home directory under `~/.authinfo`. If the file does not exist, you can create it.
 
 You need to create a `prompts.json` file in the `ai-proofread/prompts.json` under evolution user config directory. On linux it is `/.config/evolution/ai-proofread/prompts.json`.
 
@@ -30,17 +34,23 @@ Example:
 
 ## Usage
 
-Afer installing the plugin, you can use it in Evolution by selecting the prompt from the toolbar combo box and clicking the "AI Proofread" button in the message composition toolbar or using File->AI Proofread menu item.
+After installing the plugin, use the toolbar prompt selector and click the `Spellcheck` (AI-Proof Read) button in the main message composition toolbar, or use the `AI` entry in the menubar.
 
-Currently it inserts the proofread text into the message body at the cursor position. If you want to replace the original text, you need to select the text and click the "AI Proofread" button.
+By default it inserts the proofread text into the message body at the cursor position. To replace the original text, select the text first and then click the `Spellcheck` button.
 
 ## Building
 
+``` bash
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=~/.local/share/evolution/modules -DFORCE_INSTALL_PREFIX=ON .
+cmake --build build
+cmake --install build
 ```
-$ mkdir _build && cd _build
-$ cmake -DCMAKE_INSTALL_PREFIX=~/.local/share/evolution/modules -DFORCE_INSTALL_PREFIX=ON ..
-$ make && make install
-```
+
+or steigt from vs code
+
+`Ctrl+Shift+P` and select `CMake: Build`.
+`Ctrl+Shift+P` and select `CMake: Install`.
+
 
 ## Development
 
@@ -50,12 +60,22 @@ To use under vscode first generate `compile_commands.json`:
 $ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON .
 ```
 
-## Futurue plans
+## Debugging
+
+To debug the plugin, run Evolution with debug output enabled:
+
+```bash
+G_MESSAGES_DEBUG=all GTK_DEBUG=all evolution 2>&1 | tee evolution-debug.log
+```
+
+This will display detailed debug messages from GLib and GTK and save them to `evolution-debug.log` for later analysis.
+
+## Future plans
 
 I primarily use this plugin myself, so the features are tuned for my needs. However I'm open to suggestions and pull requests.
 Some ideas:
 
-- Replace all reply text with the proofread text withou need to select it first.
+- Replace all reply text with the proofread text without the need to select it first.
 - UI for configuring prompts.
 - Support for other LLM providers (e.g. Anthropic).
 - UI for configuring LLM provider keys and other options (e.g. model, temperature, etc.).
@@ -68,4 +88,4 @@ This plugin is open-source and licensed under the GPL License.
 ## Author
 
 Vadim Zaliva, 2024
-
+Upgraded to GTK 4.10 by Sven Förster, 2025
